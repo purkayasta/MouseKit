@@ -90,3 +90,8 @@ MouseKit has no network code, no analytics and no third-party packages. It only 
 | `MouseKitTests/` | Unit tests |
 | `scripts/` | `install.sh`, `uninstall.sh`, `package.sh`, `make-signing-cert.sh` + `sign.sh` (optional stable signing), and `make-icon.swift` (the icon is drawn in code) |
 | `docs/PLAN.md` | Original design notes |
+| `LICENSE` | MIT |
+
+## 📄 License
+
+[MIT](LICENSE). Use it, change it, share it.
