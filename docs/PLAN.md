@@ -125,7 +125,7 @@ Findings on the M571S: left/right/wheel-click are mouse buttons 1/2/3 (the descr
 
 ### Step 13: Install, uninstall, package  ✅
 - `scripts/install.sh`: uses `MouseKit.app` next to it (prebuilt zip) or builds from source with Xcode; compares the new app's designated requirement with the installed one and resets the Accessibility / Input Monitoring grants only if the identity differs; copies to `/Applications/MouseKit.app.new` first and swaps it in (a failed copy never leaves the Mac without an app), strips the quarantine flag (unsigned app), opens it, prints the permission steps.
-- `scripts/package.sh`: Apple silicon (arm64) Release build zipped with both scripts into `dist/MouseKit.zip`.
+- `scripts/package.sh`: Apple silicon (arm64) Release build, debug info stripped (`strip -S -x`, so the zip carries no build-machine paths or account name; the script refuses to package if `$HOME/` is still in the binary), signed, zipped with both scripts into `dist/MouseKit.zip`.
 - `scripts/uninstall.sh`: quits the app, runs it headless with `--reset-and-quit` (restore original settings, clear remaps, unregister login item, reset Accessibility and Input Monitoring), repeats `tccutil reset` as a fallback, then deletes the app (and a leftover `.MouseKit-new.app`), its data, preferences, caches and saved state. It keeps the optional signing keychain and prints the command to delete it. `sign.sh` shows `codesign` errors instead of hiding them.
 - Check: uninstall run on the dev Mac left no app, no data folder, an empty remap, and scroll settings at their original values.
 
