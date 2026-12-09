@@ -1,0 +1,6 @@
+build/
+DerivedData/
+xcuserdata/
+*.app
+.DS_Store
+dist/
