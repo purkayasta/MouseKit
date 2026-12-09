@@ -5,7 +5,7 @@
 
 ## 🎁 Option 1: Prebuilt app (no Xcode needed)
 
-1. Get `MouseKit.zip` and unzip it.
+1. Get `MouseKit-<version>.zip` (for example `MouseKit-1.0.0.zip`) and unzip it.
 2. Open Terminal in the unzipped `MouseKit` folder and run:
    ```
    ./install.sh
@@ -26,7 +26,7 @@ Prefer no script? Double-click `MouseKit.app` from wherever it is. MouseKit offe
    It builds a Release copy, installs it to `/Applications` and opens it.
 4. Grant the permissions (see below), then quit and reopen MouseKit once.
 
-To make the prebuilt zip for other people: `scripts/package.sh` creates `dist/MouseKit.zip`.
+To make the prebuilt zip for other people: `scripts/package.sh` creates `dist/MouseKit-<version>.zip`. The version is `MARKETING_VERSION` in the Xcode project (target settings → General → Version); the build number is the git commit count. MouseKit shows both in its menu bar menu.
 
 **Optional, recommended:** run `scripts/make-signing-cert.sh` once before installing. It creates a free self-signed certificate on your Mac, and `install.sh` and `package.sh` then sign with it. macOS keeps your Accessibility and Input Monitoring permissions across rebuilds, so you only grant them once.
 

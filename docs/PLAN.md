@@ -52,7 +52,7 @@ MouseKitTests/                     // Swift Testing: Config, DeviceMonitor, Side
 scripts/
   install.sh                       // installs prebuilt app next to it, else builds from source (signs if a cert exists)
   uninstall.sh                     // full reset + removal
-  package.sh                       // builds Apple silicon Release app, signs it -> dist/MouseKit.zip
+  package.sh                       // builds Apple silicon Release app, signs it -> dist/MouseKit-<version>.zip
   make-signing-cert.sh             // one-time: self-signed code-signing cert in its own keychain
   sign.sh                          // signs an app with that cert (no-op without it)
   make-icon.swift                  // draws the 1024px icon in code
@@ -125,7 +125,8 @@ Findings on the M571S: left/right/wheel-click are mouse buttons 1/2/3 (the descr
 
 ### Step 13: Install, uninstall, package  ✅
 - `scripts/install.sh`: uses `MouseKit.app` next to it (prebuilt zip) or builds from source with Xcode; compares the new app's designated requirement with the installed one and resets the Accessibility / Input Monitoring grants only if the identity differs; copies to `/Applications/MouseKit.app.new` first and swaps it in (a failed copy never leaves the Mac without an app), strips the quarantine flag (unsigned app), opens it, prints the permission steps.
-- `scripts/package.sh`: Apple silicon (arm64) Release build, debug info stripped (`strip -S -x`, so the zip carries no build-machine paths or account name; the script refuses to package if `$HOME/` is still in the binary), signed, zipped with both scripts into `dist/MouseKit.zip`.
+- `scripts/package.sh`: Apple silicon (arm64) Release build, debug info stripped (`strip -S -x`, so the zip carries no build-machine paths or account name; the script refuses to package if `$HOME/` is still in the binary), signed, zipped with both scripts into `dist/MouseKit-<version>.zip`.
+- Versioning: semantic version in `MARKETING_VERSION` (Xcode project, currently 1.0.0) is the single source of truth. The build number (`CURRENT_PROJECT_VERSION`) is the git commit count, set by `package.sh`. The menu bar menu shows "Version 1.0.0 (N)". Release = bump `MARKETING_VERSION`, run `package.sh`, tag `vX.Y.Z`.
 - `scripts/uninstall.sh`: quits the app, runs it headless with `--reset-and-quit` (restore original settings, clear remaps, unregister login item, reset Accessibility and Input Monitoring), repeats `tccutil reset` as a fallback, then deletes the app (and a leftover `.MouseKit-new.app`), its data, preferences, caches and saved state. It keeps the optional signing keychain and prints the command to delete it. `sign.sh` shows `codesign` errors instead of hiding them.
 - Check: uninstall run on the dev Mac left no app, no data folder, an empty remap, and scroll settings at their original values.
 

@@ -368,6 +368,7 @@ struct MenuContent: View {
 
     var body: some View {
         Text(!model.trusted ? "Needs Accessibility permission" : model.paused ? "Paused" : "Active")
+        Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"))")
         Divider()
         Button("Open Settings…", action: openSettings).keyboardShortcut(",")
         Button(model.paused ? "Resume" : "Pause") { model.paused.toggle() }
