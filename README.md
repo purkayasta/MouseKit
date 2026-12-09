@@ -1,7 +1,10 @@
-<p align="center"><img src="docs/icon.png" width="160" alt="MouseKit icon"></p>
+![MouseKit icon](docs/icon.png)
 
-<h1 align="center">MouseKit</h1>
-<p align="center"><b>🖱️ The side-button settings Apple forgot to ship. ✨</b><br>A tiny native menu bar app that finally lets your third-party mouse use all its buttons on macOS.</p>
+# MouseKit
+
+**🖱️ The side-button settings Apple forgot to ship. ✨**
+
+A tiny native menu bar app that finally lets your third-party mouse use all its buttons on macOS.
 
 ```
             ✦                     ✦
@@ -16,7 +19,7 @@
 
 ## 🤔 Why this exists
 
-macOS has no setting for the extra buttons on a third-party mouse. Worse, some mice (our test subject was a UGREEN M571S) don't send "button 4 / button 5" at all. They pretend to be a **keyboard** and type <kbd>⌃</kbd><kbd>←</kbd> / <kbd>⌃</kbd><kbd>→</kbd>, which macOS happily turns into *switch desktop*. You press "Back", your whole screen slides away.
+macOS has no setting for the extra buttons on a third-party mouse. Worse, some mice (our test subject was a UGREEN M571S) don't send "button 4 / button 5" at all. They pretend to be a **keyboard** and type `⌃←` / `⌃→`, which macOS happily turns into *switch desktop*. You press "Back", your whole screen slides away.
 
 MouseKit catches those presses and gives them a real job. 💪
 
